@@ -3,32 +3,253 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon Document PDF</title>
+  <title>Michaël Le Clerc - Articles et publication de documents</title>
   <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-      font-family: system-ui, -apple-system, sans-serif;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
-    .pdf-container {
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 0 1.5rem; width: 100%; }
+
+    /* En-tête */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 0;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.02em; }
+    .desc { color: var(--muted); margin-top: 0.5rem; max-width: 650px; font-size: 0.95rem; }
+
+    /* Contenu principal */
+    main { flex: 1; }
+
+    /* Barre de contrôle (Recherche + Filtres) */
+    .controls {
+      margin: 1.75rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .search-input {
       width: 100%;
-      height: 100%;
-      border: none;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: var(--surface);
     }
-    .fallback {
-      padding: 2rem;
-      text-align: center;
+    .search-input:focus { outline: 2px solid #94a3b8; border-color: transparent; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Liste technique */
+    .doc-list { display: flex; flex-direction: column; gap: 0.85rem; padding-bottom: 4rem; }
+    .doc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .doc-item:hover { border-color: #cbd5e1; }
+
+    .doc-info { flex: 1; }
+    .doc-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; flex-wrap: wrap; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .version {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .doc-title { font-size: 1.05rem; font-weight: 600; color: var(--text); }
+    .doc-summary { font-size: 0.875rem; color: var(--muted); margin-top: 0.25rem; }
+
+    .doc-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+    .btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 5px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+    }
+    .btn-read { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-read:hover { opacity: 0.9; }
+    .btn-dl { background: var(--surface); color: var(--text); }
+    .btn-dl:hover { background: var(--tag-bg); }
+
+    /* Pied de page */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer a {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    footer a:hover { color: #1d4ed8; }
+
+    @media (max-width: 640px) {
+      .doc-item { flex-direction: column; align-items: flex-start; }
+      .doc-actions { width: 100%; }
+      .btn { flex: 1; text-align: center; }
+      .footer-content { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <object class="pdf-container" data="document.pdf" type="application/pdf">
-    <div class="fallback">
-      <p>Votre navigateur ne peut pas afficher ce PDF directement.</p>
-      <a href="document.pdf" download>Télécharger le document (PDF)</a>
+
+  <header>
+    <div class="container">
+      <div class="kicker">Michaël Le Clerc</div>
+      <h1>Articles et publication de documents</h1>
+      <!--<p class="desc">Notes d'architecture, guides de déploiement, spécifications et retours d'expérience au format PDF.</p>-->
     </div>
-  </object>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input type="text" id="search" class="search-input" placeholder="Rechercher un document (ex: Kubernetes, sécurité, API, v2...)">
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">Tous</button>
+        <button class="filter-btn" data-cat="sujet1">Sujet1</button>
+        <button class="filter-btn" data-cat="sujet2">Sujet2</button>
+        <button class="filter-btn" data-cat="sujet3">Sujet3</button>
+      </div>
+    </div>
+
+    <div class="doc-list" id="doc-list">
+
+      <article class="doc-item" data-cat="sujet1">
+        <div class="doc-info">
+          <div class="doc-header">
+            <span class="tag">Sujet1</span>
+            <span class="version">v2.1 • Déc. 2026 • PDF (30 ko)</span>
+          </div>
+          <div class="doc-title">Document 1</div>
+          <p class="doc-summary">Exemple de document numéro 1.</p>
+        </div>
+        <div class="doc-actions">
+          <a href="viewer.html?file=docs/sujet1/document1-v2.1.pdf&title=Document%201" class="btn btn-read">Consulter</a>
+          <a href="docs/sujet1/document1-v2.1.pdf" download class="btn btn-dl">PDF ↓</a>
+        </div>
+      </article>
+
+      <article class="doc-item" data-cat="sujet2">
+        <div class="doc-info">
+          <div class="doc-header">
+            <span class="tag">Sujet2</span>
+            <span class="version">v1.0 • Nov. 2026 • PDF (29 ko)</span>
+          </div>
+          <div class="doc-title">Document 2</div>
+          <p class="doc-summary">Exemple de document numéro 2.</p>
+        </div>
+        <div class="doc-actions">
+          <a href="viewer.html?file=docs/sujet2/document2-v1.0.pdf&title=Document%202" class="btn btn-read">Consulter</a>
+          <a href="docs/sujet2/document2-v1.0.pdf" download class="btn btn-dl">PDF ↓</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        © 2026 Michaël Le Clerc — Contenu mis à disposition selon les termes de la licence
+        <a href="https://creativecommons.org" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a>.
+      </div>
+      <div>
+        <a href="https://github.com/miclecle/miclecle.github.io" target="_blank" rel="noopener noreferrer">Dépôt GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.doc-item');
+    let currentCat = 'all';
+
+    function filterDocs() {
+      const query = searchInput.value.toLowerCase();
+      items.forEach(item => {
+        const matchesCat = currentCat === 'all' || item.dataset.cat === currentCat;
+        const matchesText = item.textContent.toLowerCase().includes(query);
+        item.style.display = (matchesCat && matchesText) ? 'flex' : 'none';
+      });
+    }
+
+    searchInput.addEventListener('input', filterDocs);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        filterDocs();
+      });
+    });
+  </script>
 </body>
 </html>
