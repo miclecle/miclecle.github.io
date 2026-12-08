@@ -66,3 +66,7 @@
     @media (max-width: 640px) {
       .license-badge { display: none; }
     }
+
+.fallback { color: white; text-align: center; padding: 3rem; }
+.fallback p { margin-bottom: 1rem; }
+.fallback a { color: #60a5fa; text-decoration: underline; }
