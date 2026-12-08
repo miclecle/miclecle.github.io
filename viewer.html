@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
   <title>Lecture de document</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -80,7 +81,7 @@
     <a href="index.html" class="nav-btn">← Retour</a>
     <div class="doc-meta">
       <span class="doc-title" id="doc-title">Document PDF</span>
-      <a href="https://creativecommons.org" target="_blank" rel="license noopener noreferrer" class="license-badge" title="Licence Creative Commons Attribution 4.0 International">CC BY 4.0</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer" class="license-badge" title="Licence Creative Commons Attribution 4.0 International">CC BY 4.0</a>
     </div>
     <a href="#" id="download-link" class="nav-btn download-btn" download>Télécharger</a>
   </div>
@@ -103,10 +104,11 @@
     }
 
     if (file) {
-      if (!file.startsWith('http://') && !file.startsWith('https://')) {
-        document.getElementById('pdf-viewer').setAttribute('data', file);
-        document.getElementById('download-link').setAttribute('href', file);
-        document.getElementById('fallback-link').setAttribute('href', file);
+      const u = new URL(file, location.href);
+      if (u.origin === location.origin && u.pathname.startsWith('/docs/') && u.pathname.endsWith('.pdf')) {
+        document.getElementById('pdf-viewer').setAttribute('data', u.pathname);
+        document.getElementById('download-link').setAttribute('href', u.pathname);
+        document.getElementById('fallback-link').setAttribute('href', u.pathname);
       }
     }
   </script>
