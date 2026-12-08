@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Document PDF</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .pdf-container {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .fallback {
+      padding: 2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <object class="pdf-container" data="document.pdf" type="application/pdf">
+    <div class="fallback">
+      <p>Votre navigateur ne peut pas afficher ce PDF directement.</p>
+      <a href="document.pdf" download>Télécharger le document (PDF)</a>
+    </div>
+  </object>
+</body>
+</html>
