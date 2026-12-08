@@ -18,12 +18,12 @@
     <a href="#" id="download-link" class="nav-btn download-btn" download>Télécharger</a>
   </div>
 
-  <object id="pdf-viewer" class="viewer-frame" type="application/pdf">
-    <div style="color: white; text-align: center; padding: 3rem;">
-      <p style="margin-bottom: 1rem;">Votre navigateur mobile ne permet pas l'aperçu intégré.</p>
-      <a id="fallback-link" href="#" style="color: #60a5fa; text-decoration: underline;">Ouvrir ou télécharger le PDF directement</a>
-    </div>
-  </object>
+<object id="pdf-viewer" class="viewer-frame" type="application/pdf">
+  <div class="fallback">
+    <p>Votre navigateur mobile ne permet pas l'aperçu intégré.</p>
+    <a id="fallback-link" href="#">Ouvrir ou télécharger le PDF directement</a>
+  </div>
+</object>
 
   <script src="viewer.js" defer></script>
 </body>
