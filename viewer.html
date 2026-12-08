@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Lecture de document</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -93,24 +94,6 @@
     </div>
   </object>
 
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const file = params.get('file');
-    const title = params.get('title');
-
-    if (title) {
-      document.getElementById('doc-title').textContent = title;
-      document.title = title;
-    }
-
-    if (file) {
-      const u = new URL(file, location.href);
-      if (u.origin === location.origin && u.pathname.startsWith('/docs/') && u.pathname.endsWith('.pdf')) {
-        document.getElementById('pdf-viewer').setAttribute('data', u.pathname);
-        document.getElementById('download-link').setAttribute('href', u.pathname);
-        document.getElementById('fallback-link').setAttribute('href', u.pathname);
-      }
-    }
-  </script>
+  <script src="viewer.js" defer></script>
 </body>
 </html>
