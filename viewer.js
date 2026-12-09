@@ -20,9 +20,10 @@
     return;
   }
 
+  const allowed = /^\/docs\/[a-zA-Z0-9_\/.-]+\.pdf$/;
+
   if (u.origin === location.origin &&
-    u.pathname.startsWith('/docs/') &&
-    u.pathname.endsWith('.pdf')) {
+    allowed.test(u.pathname)) {
     document.getElementById('pdf-viewer').setAttribute('data', u.pathname);
     document.getElementById('download-link').setAttribute('href', u.pathname);
     document.getElementById('fallback-link').setAttribute('href', u.pathname);
