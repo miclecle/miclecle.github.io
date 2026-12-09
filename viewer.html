@@ -1,30 +1,34 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self'; style-src 'self'; object-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+    content="default-src 'none'; script-src 'self'; style-src 'self'; object-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Lecture de document</title>
   <link rel="stylesheet" href="viewer.css">
 </head>
+
 <body>
   <div class="topbar">
     <a href="index.html" class="nav-btn">← Retour</a>
     <div class="doc-meta">
       <span class="doc-title" id="doc-title">Document PDF</span>
-      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer" class="license-badge" title="Licence Creative Commons Attribution 4.0 International">CC BY 4.0</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer"
+        class="license-badge" title="Licence Creative Commons Attribution 4.0 International">CC BY 4.0</a>
     </div>
     <a href="#" id="download-link" class="nav-btn download-btn" download>Download</a>
   </div>
 
-<object id="pdf-viewer" class="viewer-frame" type="application/pdf">
-  <div class="fallback">
-    <p>Your mobile browser does not support the built-in preview.</p>
-    <a id="fallback-link" href="#">Open or download the PDF directly.</a>
-  </div>
-</object>
+  <object id="pdf-viewer" class="viewer-frame" type="application/pdf">
+    <div class="fallback">
+      <p>Your mobile browser does not support the built-in preview.</p>
+      <a id="fallback-link" href="#">Open or download the PDF directly.</a>
+    </div>
+  </object>
 
   <script src="viewer.js" defer></script>
 </body>
+
 </html>
