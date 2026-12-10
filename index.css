@@ -172,6 +172,13 @@ main {
   margin-top: 0.25rem;
 }
 
+.doc-unordered-list {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+  margin-left: 1.25rem;
+}
+
 .doc-actions {
   display: flex;
   gap: 0.5rem;
