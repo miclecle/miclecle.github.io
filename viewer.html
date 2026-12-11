@@ -9,32 +9,46 @@
     default-src 'none';
     script-src 'self';
     style-src 'self';
-    object-src 'self';
     frame-src 'self';
+    worker-src 'self';
+    connect-src 'self';
+    img-src 'self' data:;
+    font-src 'self';
     base-uri 'none';
-    form-action 'none'">
+    form-action 'none';
+  ">
   <title>Document viewer</title>
   <link rel="stylesheet" href="viewer.css">
 </head>
 
 <body>
   <div class="topbar">
-    <a href="index.html" class="nav-btn">← Back</a>
+    <a href="index.html" class="nav-btn">
+      ← Back
+    </a>
     <div class="doc-meta">
-      <span class="doc-title" id="doc-title">Document PDF</span>
+      <span class="doc-title" id="doc-title">
+        Document PDF
+      </span>
       <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="license noopener noreferrer"
-        class="license-badge" title="Licence Creative Commons Attribution 4.0 International">CC BY 4.0</a>
+        class="license-badge" title="Licence Creative Commons Attribution 4.0 International">
+        CC BY 4.0
+      </a>
     </div>
-    <a href="#" id="download-link" class="nav-btn download-btn" download>Download</a>
+    <a href="#" id="download-link" class="nav-btn download-btn" download>
+      Download
+    </a>
   </div>
-
-  <object id="pdf-viewer" class="viewer-frame" type="application/pdf">
-    <div class="fallback">
-      <p>Your mobile browser does not support the built-in preview.</p>
-      <a id="fallback-link" href="#">Open or download the PDF directly.</a>
-    </div>
-  </object>
-
+  <iframe id="pdf-viewer" class="viewer-frame" title="PDF Viewer">
+  </iframe>
+  <div id="fallback" class="fallback" hidden>
+    <p>
+      The PDF preview could not be loaded.
+    </p>
+    <p>
+      You can still <a id="fallback-link" href="#">open or download the document directly</a>.
+    </p>
+  </div>
   <script src="viewer.js" defer></script>
 </body>
 

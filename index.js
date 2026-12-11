@@ -1,11 +1,9 @@
 'use strict';
-
 (() => {
   const searchInput = document.getElementById('search');
   const filterBtns = document.querySelectorAll('.filter-btn');
   const items = document.querySelectorAll('.doc-item');
   let currentCat = 'all';
-
   function filterDocs() {
     const query = searchInput.value.toLowerCase();
     items.forEach(item => {
@@ -14,9 +12,7 @@
       item.style.display = (matchesCat && matchesText) ? 'flex' : 'none';
     });
   }
-
   searchInput.addEventListener('input', filterDocs);
-
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
