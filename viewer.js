@@ -29,7 +29,7 @@
     return;
   }
   const allowed =
-    /^\/docs\/[a-zA-Z0-9_\/.-]+\.pdf$/;
+    /^\/docs\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.pdf$/;
   if (
     u.origin !== location.origin ||
     !allowed.test(u.pathname)
